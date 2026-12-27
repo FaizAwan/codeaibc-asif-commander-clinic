@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="COMMANDER CLINIC — modern family healthcare in Commander City, Karachi. Book an appointment online.">
+<link rel="icon" href="data:,">
+<title>COMMANDER CLINIC — Commander City, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#06283d; --navy2:#0a3a56; --mint:#12b886; --mint2:#0e9f8a; --mintsoft:#d9f3e8;
+  --bg:#eef7f2; --card:#ffffff; --ink:#0b2b3e; --muted:#5a7182; --line:#d7e8df;
+  --radius:22px; --shadow:0 18px 44px rgba(6,40,61,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,.display{font-family:"Archivo",sans-serif}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;z-index:60;padding:14px 0;transition:background .3s,box-shadow .3s,padding .3s}
+.topbar.scrolled{background:rgba(238,247,242,.88);backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(6,40,61,.08);padding:9px 0}
+.topbar .wrap{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:"Archivo";font-weight:900;letter-spacing:.02em;font-size:1.02rem;line-height:1.05}
+.logo .cross{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--mint),var(--mint2));display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(18,184,134,.35)}
+.logo small{display:block;font-family:"Manrope";font-weight:700;font-size:.62rem;letter-spacing:.22em;color:var(--mint2)}
+.navlinks{margin-left:auto;display:flex;gap:6px;align-items:center}
+.navlinks a{color:var(--navy);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:99px}
+.navlinks a:hover{background:#fff}
+.navlinks a.btn{color:#fff;white-space:nowrap}
+.navlinks a.btn:hover{background:linear-gradient(135deg,var(--mint),var(--mint2))}
+.logo small{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;
+  background:linear-gradient(135deg,var(--mint),var(--mint2));color:#fff;font-weight:800;padding:13px 24px;
+  box-shadow:0 12px 26px rgba(18,184,134,.35);text-decoration:none;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(18,184,134,.42)}
+.btn.navy{background:var(--navy);box-shadow:0 12px 26px rgba(6,40,61,.3)}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+@media(max-width:760px){.navlinks a:not(.btn){display:none}.navlinks .btn{padding:11px 18px}}
+
+/* ---------- pinned 3D hero ---------- */
+.hero-scroll{height:280vh;position:relative}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(900px 520px at 85% -10%,#c9efdd 0,transparent 60%),radial-gradient(700px 500px at -10% 110%,#d3ecff 0,transparent 55%),var(--bg)}
+.hero-giant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:1;text-align:center}
+.hero-giant span{font-family:"Archivo";font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.015em;white-space:nowrap;will-change:transform,opacity}
+.hero-giant .g1{font-size:clamp(3.4rem,13.5vw,12rem);color:var(--navy)}
+.hero-giant .g2{font-size:clamp(3.4rem,13.5vw,12rem);color:transparent;-webkit-text-stroke:2.5px var(--mint2)}
+.hero-frame{position:relative;z-index:2;width:min(880px,92vw);height:min(58svh,560px);border-radius:34px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(6,40,61,.30);will-change:transform,width,height,border-radius;transform-style:preserve-3d}
+.hero-frame picture{display:block;width:100%;height:100%}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:center;will-change:transform}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,40,61,.45))}
+.hero-caption{position:absolute;z-index:3;left:0;right:0;bottom:26px;text-align:center;color:#fff;padding:0 20px;will-change:opacity,transform}
+.hero-caption p{font-weight:700;font-size:clamp(.98rem,2.4vw,1.15rem);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero-caption .sub{opacity:.88;font-weight:600;font-size:.9rem;margin-top:3px}
+.chip{position:absolute;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:16px;
+  padding:11px 15px;box-shadow:var(--shadow);font-weight:800;font-size:.86rem;color:var(--navy);display:flex;gap:9px;align-items:center;will-change:transform,opacity}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 0 rgba(18,184,134,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(18,184,134,0)}100%{box-shadow:0 0 0 0 rgba(18,184,134,0)}}
+.chip-a{top:15%;left:max(4vw,14px)}
+.chip-b{bottom:16%;right:max(4vw,14px)}
+.ecg{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:7.5%;width:min(560px,86vw);opacity:.95}
+.ecg path{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgba(18,184,134,.55))}
+.scroll-hint{position:absolute;z-index:5;bottom:22px;left:50%;transform:translateX(-50%);color:var(--navy);font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:22px;height:36px;border:2px solid var(--navy);border-radius:12px;position:relative;display:block}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:8px;margin-left:-2.5px;border-radius:4px;background:var(--mint);animation:drop 1.6s infinite}
+@keyframes drop{50%{transform:translateY(11px);opacity:.3}}
+.hero-cta{position:absolute;z-index:5;bottom:11%;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:760px){
+  .hero-giant{justify-content:space-between;padding:13svh 0 15svh}
+  .hero-giant .g1,.hero-giant .g2{font-size:10.4vw;letter-spacing:-.03em}
+  .hero-cta{display:none}
+  .logo{font-size:.92rem}.logo small{font-size:.56rem;letter-spacing:.16em}
+  .navlinks .btn{padding:11px 15px;font-size:.88rem}
+  .hero-frame{width:94vw;height:35svh;border-radius:26px}
+  .chip-a{top:29.5%}.chip-b{bottom:29.5%}
+  .chip{padding:9px 12px;font-size:.8rem;border-radius:13px}
+  .ecg{bottom:12%}
+  .scroll-hint{display:none}
+}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--navy);color:#dff5ea;overflow:hidden;padding:15px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite;font-family:"Archivo";font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem}
+.marquee-track span{padding:0 22px;white-space:nowrap}
+.marquee-track b{color:var(--mint)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0 10px}
+.kicker{color:var(--mint2);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.76rem}
+h2{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:900;line-height:1.02;color:var(--navy);margin:10px 0 12px;text-transform:uppercase}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--mint2)}
+.lead{color:var(--muted);font-weight:600;max-width:620px;line-height:1.65;font-size:1.03rem}
+.reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+@media(max-width:1020px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.svc-grid{grid-template-columns:1fr 1fr;gap:12px}}
+.svc{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(6,40,61,.08);
+  border:1px solid #e4f0e9;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;width:100%}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc .ph{aspect-ratio:4/3;overflow:hidden;position:relative;flex:none}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.08)}
+.demo-tag{position:absolute;top:10px;left:10px;background:rgba(6,40,61,.82);color:#c9f5e3;font-size:.64rem;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:99px;backdrop-filter:blur(4px)}
+.svc .body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.svc h3{font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.2}
+.svc p{color:var(--muted);font-size:.86rem;font-weight:600;line-height:1.5;flex:1}
+.svc .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+.price{font-family:"Archivo";font-weight:900;color:var(--navy);font-size:1.02rem;white-space:nowrap}
+.price small{display:block;font-family:"Manrope";font-weight:700;color:var(--muted);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.book-mini{background:var(--mintsoft);color:#067a5b;font-weight:800;font-size:.82rem;padding:9px 14px;border-radius:99px;white-space:nowrap}
+.svc.icon-card{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#e6f4ee}
+.svc.icon-card h3{color:#fff}.svc.icon-card p{color:#b9d4e2}.svc.icon-card .price{color:#fff}.svc.icon-card .price small{color:#9fc3d6}
+.svc .big-icon{font-size:3rem;padding:26px 20px 4px}
+@media(max-width:520px){.svc .body{padding:13px 13px 15px}.svc h3{font-size:.95rem}.svc p{font-size:.79rem}.price{font-size:.9rem}.book-mini{padding:8px 11px;font-size:.76rem}}
+
+/* journey + stats */
+.journey{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin-top:10px}
+@media(max-width:900px){.journey{grid-template-columns:1fr}}
+.journey .photo{border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.journey .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
+.journey .photo .float-card{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-radius:18px;padding:15px 18px;display:flex;gap:14px;align-items:center}
+.float-card b{font-family:"Archivo";color:var(--navy);font-size:1.5rem}
+.float-card span{font-weight:700;color:var(--muted);font-size:.85rem;line-height:1.4}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.step{display:flex;gap:16px;background:#fff;border:1px solid #e4f0e9;border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(6,40,61,.06)}
+.step .num{width:46px;height:46px;flex:none;border-radius:15px;background:linear-gradient(145deg,var(--mint),var(--mint2));
+  color:#fff;font-family:"Archivo";font-weight:900;font-size:1.15rem;display:grid;place-items:center}
+.step h3{color:var(--navy);font-size:1.05rem;margin-bottom:3px}
+.step p{color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.55}
+
+/* booking */
+.book-panel{margin-top:38px;background:linear-gradient(155deg,var(--navy2),var(--navy) 60%);border-radius:34px;
+  padding:clamp(24px,4.5vw,48px);color:#eaf5f0;box-shadow:0 34px 80px rgba(6,40,61,.35);position:relative;overflow:hidden}
+.book-panel::before{content:"BOOK";position:absolute;right:-8px;top:-34px;font-family:"Archivo";font-weight:900;
+  font-size:9rem;color:transparent;-webkit-text-stroke:2px rgba(140,230,200,.16);pointer-events:none;line-height:1}
+.book-panel h2{color:#fff;margin-top:6px}
+.book-panel h2 em{-webkit-text-stroke-color:var(--mint)}
+.book-panel .lead{color:#b9d4e2}
+.book-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:30px;position:relative}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.field label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#9fdcc4;margin:20px 0 10px}
+.field:first-child label{margin-top:0}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:560px){.dates{grid-template-columns:repeat(4,1fr)}}
+.date-btn{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);color:#eaf5f0;border-radius:15px;
+  padding:10px 4px;text-align:center;font-weight:800;min-height:58px;transition:.2s}
+.date-btn small{display:block;font-size:.68rem;font-weight:700;color:#9fc3d6;text-transform:uppercase;letter-spacing:.08em}
+.date-btn .dnum{font-family:"Archivo";font-size:1.15rem}
+.date-btn.sel{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 10px 22px rgba(18,184,134,.4)}
+.date-btn.sel small{color:#d8fff0}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:560px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);color:#eaf5f0;border-radius:13px;
+  padding:12px 4px;font-weight:800;font-size:.9rem;min-height:48px;transition:.2s}
+.slot.sel{background:#fff;color:var(--navy);border-color:#fff}
+.slot:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.slot-group{font-weight:800;color:#9fdcc4;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 8px}
+select,input[type=text],input[type=tel],textarea{width:100%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);
+  color:#fff;border-radius:15px;padding:14px 16px;font-weight:700;min-height:52px;outline:none}
+select option{color:var(--navy)}
+input::placeholder,textarea::placeholder{color:#8fb2c4;font-weight:600}
+select:focus,input:focus,textarea:focus{border-color:var(--mint)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.summary{background:rgba(255,255,255,.07);border:1.5px dashed rgba(159,220,196,.45);border-radius:24px;padding:24px;height:fit-content;position:sticky;top:96px}
+.summary h3{font-size:1.15rem;color:#fff;margin-bottom:14px}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700;font-size:.93rem}
+.sum-row span{color:#9fc3d6}.sum-row b{text-align:right}
+.summary .btn{width:100%;margin-top:20px;font-size:1.02rem;padding:16px}
+.err{color:#ffb4a2;font-weight:700;font-size:.88rem;margin-top:12px;min-height:1.2em}
+.confirm{display:none;margin-top:18px;background:#0d4d3a;border:1.5px solid var(--mint);border-radius:18px;padding:18px}
+.confirm.show{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.confirm b{color:#8ff0cd;font-family:"Archivo";font-size:1.05rem}
+.confirm p{font-weight:600;color:#dff5ea;font-size:.92rem;line-height:1.6;margin-top:5px}
+.confirm .btn{margin-top:14px;background:#fff;color:var(--navy);box-shadow:none;padding:11px 18px;min-height:44px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0 90px}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+.visit .card{background:#fff;border:1px solid #e4f0e9;border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(6,40,61,.07)}
+.visit .ic{width:52px;height:52px;border-radius:16px;background:var(--mintsoft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
+.visit h3{color:var(--navy);margin-bottom:6px}
+.visit p{color:var(--muted);font-weight:600;line-height:1.65;font-size:.95rem}
+.visit p b{color:var(--navy)}
+
+footer{background:var(--navy);color:#b9d4e2;padding:52px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:space-between}
+footer .display{color:#fff;font-size:1.7rem;font-weight:900;text-transform:uppercase;line-height:1}
+footer .display span{color:var(--mint)}
+footer p{font-weight:600;font-size:.9rem;line-height:1.7;max-width:420px;margin-top:10px}
+footer .demo-note{font-size:.8rem;color:#7fa3b8}
+
+.fab{position:fixed;z-index:55;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;align-items:center;gap:8px;background:linear-gradient(135deg,var(--mint),var(--mint2));color:#fff;font-weight:800;
+  padding:15px 22px;border-radius:99px;text-decoration:none;box-shadow:0 16px 34px rgba(18,184,134,.45);min-height:52px}
+@media(max-width:760px){.fab{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.chip .dot,.scroll-hint i::after{animation:none}
+  .reveal.in{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Commander Clinic home">
+      <span class="cross"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" fill="#fff"/></svg></span>
+      <span>COMMANDER<small>CLINIC · KARACHI</small></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#visit">Visit Us</a>
+      <a class="btn" href="#book">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- PINNED 3D HERO -->
+<div class="hero-scroll" id="top">
+  <div class="hero-sticky" id="heroSticky">
+    <div class="hero-giant" aria-hidden="true">
+      <span class="g1" id="g1">Commander</span>
+      <span class="g2" id="g2">Clinic</span>
+    </div>
+
+    <div class="hero-frame" id="heroFrame">
+      <picture>
+        <source media="(max-width:760px)" srcset="__IMG0__">
+        <img src="__IMG1__" alt="Bright modern reception and waiting lounge inside Commander Clinic" fetchpriority="high">
+      </picture>
+      <div class="hero-caption" id="heroCaption">
+        <p>Modern family healthcare, right inside Commander City.</p>
+        <p class="sub">Doctors · Dental · Lab · Pharmacy — one roof, zero waiting-room stress.</p>
+      </div>
+    </div>
+
+    <div class="chip chip-a" id="chipA"><span class="dot"></span><span>Open Today<small>9:00 AM – 11:00 PM</small></span></div>
+    <div class="chip chip-b" id="chipB"><span style="font-size:1.25rem">📍</span><span>Commander City<small>Karachi</small></span></div>
+
+    <svg class="ecg" viewBox="0 0 560 60" aria-hidden="true">
+      <path id="ecgPath" d="M0 32 H120 l14-18 16 34 12-24 8 8 H300 l14-18 16 34 12-24 8 8 H560"/>
+    </svg>
+
+    <a class="btn hero-cta" id="heroCta" href="#book">Book Your Appointment →</a>
+    <div class="scroll-hint" id="scrollHint"><i></i>Scroll</div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker reveal">Our Services</p>
+    <h2 class="reveal">Care for the<br>whole <em>family</em></h2>
+    <p class="lead reveal">Tap any service to book it instantly. Prices shown are demo prices for this concept website.</p>
+
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section>
+  <div class="wrap journey">
+    <div class="photo reveal">
+      <img src="__IMG0__" alt="Calm mint-green waiting area with curved reception desk" loading="lazy">
+      <div class="float-card"><b>15<span style="font-size:.9rem"> min</span></b><span>average wait with a booked slot — arrive, check in, see your doctor.</span></div>
+    </div>
+    <div>
+      <p class="kicker reveal">How It Works</p>
+      <h2 class="reveal">Booked in<br><em>three</em> steps</h2>
+      <div class="steps">
+        <div class="step reveal"><div class="num">1</div><div><h3>Pick a service &amp; slot</h3><p>Choose your doctor visit, dental, lab test or physio session — then grab a morning or evening time that suits you.</p></div></div>
+        <div class="step reveal"><div class="num">2</div><div><h3>Get your booking reference</h3><p>Instant confirmation on screen with a reference code. Save it or copy it to share with family.</p></div></div>
+        <div class="step reveal"><div class="num">3</div><div><h3>Walk in, get treated</h3><p>Show your reference at reception in Commander City. Lab reports and prescriptions handled in-house.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="wrap">
+    <div class="book-panel reveal">
+      <p class="kicker" style="color:#8ff0cd">Appointment Booking</p>
+      <h2>Reserve your <em>slot</em></h2>
+      <p class="lead">Same-day slots available. Greyed-out times are already taken.</p>
+
+      <div class="book-grid">
+        <div>
+          <div class="field">
+            <label for="svcSelect">1 · Select service</label>
+            <select id="svcSelect"></select>
+          </div>
+          <div class="field">
+            <label>2 · Pick a day</label>
+            <div class="dates" id="dates"></div>
+          </div>
+          <div class="field">
+            <label>3 · Pick a time</label>
+            <p class="slot-group">Morning</p>
+            <div class="slots" id="slotsAM"></div>
+            <p class="slot-group">Evening</p>
+            <div class="slots" id="slotsPM"></div>
+          </div>
+          <div class="field">
+            <label>4 · Your details</label>
+            <div class="two">
+              <input type="text" id="pName" placeholder="Patient full name" autocomplete="name">
+              <input type="tel" id="pPhone" placeholder="Mobile number (03xx-xxxxxxx)" autocomplete="tel">
+            </div>
+            <textarea id="pNote" rows="2" placeholder="Anything the doctor should know? (optional)" style="margin-top:12px;resize:vertical"></textarea>
+          </div>
+        </div>
+
+        <aside class="summary">
+          <h3>Your Appointment</h3>
+          <div class="sum-row"><span>Service</span><b id="sumSvc">—</b></div>
+          <div class="sum-row"><span>Day</span><b id="sumDay">—</b></div>
+          <div class="sum-row"><span>Time</span><b id="sumTime">Pick a slot</b></div>
+          <div class="sum-row"><span>Fee</span><b id="sumFee">—</b></div>
+          <div class="sum-row" style="border:0"><span>Location</span><b>Commander City, Karachi</b></div>
+          <button class="btn" id="confirmBtn" type="button">Confirm Appointment ✓</button>
+          <p class="err" id="err"></p>
+          <div class="confirm" id="confirmBox">
+            <b>✓ Appointment Confirmed</b>
+            <p id="confirmText"></p>
+            <button class="btn" id="copyBtn" type="button">Copy Booking Details</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <p class="kicker reveal">Visit Us</p>
+    <h2 class="reveal">Inside <em>Commander City</em></h2>
+    <div class="visit">
+      <div class="card reveal"><div class="ic">📍</div><h3>Location</h3><p><b>Commander Clinic</b><br>Main Boulevard, Commander City,<br>Karachi, Pakistan</p></div>
+      <div class="card reveal"><div class="ic">🕘</div><h3>Clinic Hours</h3><p><b>Mon – Sun:</b> 9:00 AM – 11:00 PM<br>Morning OPD 9 AM – 1 PM<br>Evening OPD 5 PM – 11 PM</p></div>
+      <div class="card reveal"><div class="ic">🚑</div><h3>Need Urgent Care?</h3><p>Walk-ins are welcome during clinic hours. For emergencies, please head to the nearest hospital emergency department.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="display">Commander <span>Clinic</span></p>
+      <p>Modern family healthcare for Commander City, Karachi — doctors, dental, laboratory, physiotherapy and pharmacy under one roof.</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">Open Daily</b><br>9:00 AM – 11:00 PM<br>Commander City, Karachi</p>
+      <p class="demo-note">Demo concept website — services, prices, timings and bookings shown are samples.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="#book">📅 Book Appointment</a>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+
+/* ---------- data ---------- */
+var SERVICES=[
+ {id:"gp",name:"General Physician",desc:"Fever, flu, BP, diabetes care and everyday health concerns for adults.",price:1500,unit:"per visit",img:"__IMG2__",alt:"Doctor consulting a patient at her desk"},
+ {id:"kids",name:"Child Care",desc:"Gentle checkups, growth tracking and vaccination guidance for little ones.",price:1200,unit:"per visit",img:"__IMG3__",alt:"Paediatrician listening to a young boy's chest with a stethoscope"},
+ {id:"dental",name:"Dental Care",desc:"Checkup, scaling & polishing, fillings and painless extractions.",price:1000,unit:"checkup from",img:"__IMG4__",alt:"Modern dental chair and equipment in a bright treatment room"},
+ {id:"physio",name:"Physiotherapy",desc:"Back, neck and joint pain rehab with guided exercise therapy.",price:2500,unit:"per session",img:"__IMG5__",alt:"Physiotherapist guiding a patient through arm rehabilitation"},
+ {id:"lab",name:"Laboratory Tests",desc:"CBC, sugar, cholesterol and full panels with same-day digital reports.",price:800,unit:"CBC from",img:"__IMG6__",alt:"Lab technician examining samples under a microscope"},
+ {id:"checkup",name:"Full Health Checkup",desc:"BP, sugar, ECG, BMI and doctor review — your yearly health snapshot.",price:4999,unit:"complete package",img:"__IMG7__",alt:"Doctor checking a patient's blood pressure"},
+ {id:"pharmacy",name:"In-House Pharmacy",desc:"Prescription medicines dispensed on the spot, no extra trip needed.",price:null,unit:"pay at counter",img:"__IMG8__",alt:"Pharmacist beside fully stocked medicine shelves"},
+ {id:"vaccine",name:"Vaccination",desc:"Child immunisation and adult boosters by trained nursing staff.",price:500,unit:"per dose + vaccine",img:null,alt:""}
+];
+var fmt=function(n){return "Rs. "+n.toLocaleString("en-PK")};
+
+/* ---------- services grid ---------- */
+var grid=$("#svcGrid");
+SERVICES.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="svc reveal"+(s.img?"":" icon-card");
+  b.style.transitionDelay=(i%4*70)+"ms";
+  var media=s.img
+    ? '<div class="ph"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy"><span class="demo-tag">Demo Price</span></div>'
+    : '<div class="big-icon">💉</div>';
+  b.innerHTML=media+'<div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p>'+
+    '<div class="row"><div class="price">'+(s.price?fmt(s.price):"—")+'<small>'+s.unit+' · demo</small></div>'+
+    '<span class="book-mini">Book →</span></div></div>';
+  b.addEventListener("click",function(){selectService(s.id);document.getElementById("book").scrollIntoView({behavior:"smooth"})});
+  grid.appendChild(b);
+});
+
+/* ---------- marquee ---------- */
+var words=["General Physician","Dental Care","Child Care","Laboratory","Physiotherapy","Pharmacy","Vaccination","Health Checkup"];
+var half=words.map(function(w){return "<span>"+w+" <b>✚</b></span>"}).join("");
+$("#marqueeTrack").innerHTML=half+half;
+
+/* ---------- booking state ---------- */
+var sel={service:SERVICES[0],date:null,time:null};
+var svcSelect=$("#svcSelect");
+SERVICES.forEach(function(s){
+  var o=document.createElement("option");o.value=s.id;
+  o.textContent=s.name+(s.price?" — "+fmt(s.price)+" (demo)":"");
+  svcSelect.appendChild(o);
+});
+function selectService(id){
+  sel.service=SERVICES.filter(function(s){return s.id===id})[0]||SERVICES[0];
+  svcSelect.value=sel.service.id;updateSummary();
+}
+svcSelect.addEventListener("change",function(){selectService(svcSelect.value)});
+
+/* dates: next 7 days */
+var datesEl=$("#dates"),days=[];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+for(var i=0;i<7;i++){
+  var d=new Date();d.setDate(d.getDate()+i);days.push(d);
+  (function(d,i){
+    var b=document.createElement("button");b.type="button";b.className="date-btn"+(i===0?" sel":"");
+    b.innerHTML="<small>"+(i===0?"Today":DOW[d.getDay()])+'</small><span class="dnum">'+d.getDate()+"</span><small>"+MON[d.getMonth()]+"</small>";
+    b.addEventListener("click",function(){
+      datesEl.querySelectorAll(".date-btn").forEach(function(x){x.classList.remove("sel")});
+      b.classList.add("sel");sel.date=d;sel.time=null;renderSlots();updateSummary();
+    });
+    datesEl.appendChild(b);
+  })(d,i);
+}
+sel.date=days[0];
+
+/* slots with deterministic "booked" pattern per day */
+var AM=["9:00 AM","9:40 AM","10:20 AM","11:00 AM","11:40 AM","12:20 PM"];
+var PM=["5:00 PM","5:40 PM","6:20 PM","7:00 PM","7:40 PM","8:20 PM","9:00 PM","9:40 PM"];
+function isBooked(dateStr,slot){
+  var h=0,s=dateStr+slot;
+  for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  return h%10<3; /* ~30% taken */
+}
+function slotBtn(t){
+  var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=t;
+  var now=new Date(),isToday=sel.date.toDateString()===now.toDateString();
+  var m=t.match(/(\d+):(\d+) (AM|PM)/),hh=+m[1]%12+(m[3]==="PM"?12:0);
+  var past=isToday&&(hh*60+ +m[2])<=now.getHours()*60+now.getMinutes();
+  if(isBooked(sel.date.toDateString(),t)||past){b.disabled=true;b.title=past?"Time passed":"Already booked"}
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".slot").forEach(function(x){x.classList.remove("sel")});
+    b.classList.add("sel");sel.time=t;updateSummary();
+  });
+  return b;
+}
+function renderSlots(){
+  var a=$("#slotsAM"),p=$("#slotsPM");a.innerHTML="";p.innerHTML="";
+  AM.forEach(function(t){a.appendChild(slotBtn(t))});
+  PM.forEach(function(t){p.appendChild(slotBtn(t))});
+}
+renderSlots();
+
+function dateLabel(d){return DOW[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}
+function updateSummary(){
+  $("#sumSvc").textContent=sel.service.name;
+  $("#sumDay").textContent=dateLabel(sel.date);
+  $("#sumTime").textContent=sel.time||"Pick a slot";
+  $("#sumFee").textContent=sel.service.price?fmt(sel.service.price)+" (demo)":"Pay at counter";
+  $("#err").textContent="";
+}
+updateSummary();
+
+var lastBooking="";
+$("#confirmBtn").addEventListener("click",function(){
+  var name=$("#pName").value.trim(),phone=$("#pPhone").value.trim(),err=$("#err");
+  if(!sel.time){err.textContent="Please pick a time slot first.";return}
+  if(name.length<3){err.textContent="Please enter the patient name.";$("#pName").focus();return}
+  if(phone.replace(/\D/g,"").length<10){err.textContent="Please enter a valid mobile number.";$("#pPhone").focus();return}
+  var ref="CC-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  lastBooking="COMMANDER CLINIC — Appointment\nReference: "+ref+"\nPatient: "+name+"\nService: "+sel.service.name+
+    "\nWhen: "+dateLabel(sel.date)+" at "+sel.time+"\nFee: "+(sel.service.price?fmt(sel.service.price)+" (demo)":"Pay at counter")+
+    "\nWhere: Commander City, Karachi";
+  $("#confirmText").innerHTML="<b style='color:#fff'>"+ref+"</b> · "+name+"<br>"+sel.service.name+" — "+
+    dateLabel(sel.date)+" at "+sel.time+"<br>Please arrive 10 minutes early at Commander City reception.";
+  $("#confirmBox").classList.add("show");err.textContent="";
+  $("#confirmBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("#copyBtn").addEventListener("click",function(){
+  var btn=this;
+  function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy Booking Details"},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastBooking).then(done,done)}
+  else{var ta=document.createElement("textarea");ta.value=lastBooking;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+});
+
+/* ---------- reveal on scroll ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+/* ---------- pinned hero 3D scroll ---------- */
+var heroScroll=document.querySelector(".hero-scroll"),frame=$("#heroFrame"),img=frame.querySelector("img"),
+    g1=$("#g1"),g2=$("#g2"),cap=$("#heroCaption"),chipA=$("#chipA"),chipB=$("#chipB"),
+    hint=$("#scrollHint"),topbar=$("#topbar"),ecg=$("#ecgPath");
+var ecgLen=ecg.getTotalLength();
+ecg.style.strokeDasharray=ecgLen;ecg.style.strokeDashoffset=ecgLen;
+var target=0,current=0,mx=0,my=0,tmx=0,tmy=0;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function measure(){
+  var r=heroScroll.getBoundingClientRect();
+  target=clamp(-r.top/(heroScroll.offsetHeight-innerHeight));
+  topbar.classList.toggle("scrolled",scrollY>40);
+}
+addEventListener("scroll",measure,{passive:true});
+addEventListener("resize",measure);
+$("#heroSticky").addEventListener("pointermove",function(e){
+  tmx=(e.clientX/innerWidth-.5)*2;tmy=(e.clientY/innerHeight-.5)*2;
+});
+measure();
+(function loop(){
+  current+=(target-current)*.085;mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  var p=ease(current),mobile=innerWidth<=760;
+  /* frame dives toward viewer: grows to full-bleed, corners square off */
+  var w=(mobile?94:64)+p*(mobile?8:40);           /* vw */
+  var h=(mobile?35:58)+p*(mobile?69:46);                      /* svh */
+  frame.style.width=Math.min(w,102)+"vw";
+  frame.style.height=Math.min(h,104)+"svh";
+  frame.style.borderRadius=(34-p*34)+"px";
+  frame.style.transform="perspective(1100px) rotateY("+(mx*3.2*(1-p))+"deg) rotateX("+(-my*2.6*(1-p))+"deg)";
+  img.style.transform="scale("+(1.05-p*.05)+") translateY("+(p*-2)+"%)";
+  /* giant type splits apart and fades as camera passes through */
+  g1.style.transform="translate("+(mx*-14-p*innerWidth*.34)+"px,"+(-p*70)+"px) scale("+(1+p*.25)+")";
+  g2.style.transform="translate("+(mx*14+p*innerWidth*.34)+"px,"+(p*70)+"px) scale("+(1+p*.25)+")";
+  g1.style.opacity=g2.style.opacity=String(1-clamp((p-.55)/.45));
+  /* chips drift out, caption + hint fade, CTA arrives */
+  chipA.style.transform="translate("+(-p*130+mx*10)+"px,"+(-p*60+my*8)+"px)";
+  chipB.style.transform="translate("+(p*130+mx*-10)+"px,"+(p*60+my*-8)+"px)";
+  chipA.style.opacity=chipB.style.opacity=String(1-clamp(p*1.7));
+  cap.style.opacity=String(1-clamp(p*2.4));
+  cap.style.transform="translateY("+(p*30)+"px)";
+  hint.style.opacity=String(1-clamp(p*4));
+  ecg.style.strokeDashoffset=String(ecgLen*(1-clamp(p*1.25)));
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
